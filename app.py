@@ -540,9 +540,38 @@ if st.session_state.active_tab == "🏠 Ana Panel":
         elif not mail_result["emails"]:
             st.markdown('<div class="empty-box"><p style="font-weight:700; color:#0284C7 !important; margin:0;">Bugün önemli mail yok ✨</p><p style="font-size:0.85rem; color:#64748B !important; margin-top:6px; margin-bottom:0;">Son 24 saatte staj, davet veya bireysel ileti gelmedi.</p></div>', unsafe_allow_html=True)
         else:
-            with st.container(height=500, border=False):
-                for mail in mail_result["emails"]:
-                    st.markdown(f'<div class="task-card" style="border-left-color: #38BDF8;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span class="badge-pill" style="background:#E0F2FE; color:#0369A1 !important;">{mail["tag"]}</span><span style="font-size:0.74rem; font-weight:600; color:#64748B !important;">🕒 {mail.get("date", "")}</span></div><div style="font-weight:700; font-size:0.93rem; color:#0F172A !important;">{mail["subject"]}</div><div style="font-size:0.79rem; font-weight:600; color:#0284C7 !important; margin-top:2px;">👤 {mail["sender"]}</div><div style="font-size:0.79rem; color:#64748B !important; margin-top:6px; line-height:1.35;">{mail["snippet"]}</div></div>', unsafe_allow_html=True)
+          with st.container(height=500, border=False):
+                for idx_m, mail in enumerate(mail_result["emails"]):
+                    st.markdown(f'<div class="task-card" style="border-left-color: #38BDF8; margin-bottom: 4px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span class="badge-pill" style="background:#E0F2FE; color:#0369A1 !important;">{mail["tag"]}</span><span style="font-size:0.74rem; font-weight:600; color:#64748B !important;">🕒 {mail.get("date", "")}</span></div><div style="font-weight:700; font-size:0.93rem; color:#0F172A !important;">{mail["subject"]}</div><div style="font-size:0.79rem; font-weight:600; color:#0284C7 !important; margin-top:2px;">👤 {mail["sender"]}</div><div style="font-size:0.79rem; color:#64748B !important; margin-top:6px; line-height:1.35;">{mail["snippet"]}</div></div>', unsafe_allow_html=True)
+
+                    m_btn1, m_btn2 = st.columns(2, gap="small")
+                    with m_btn1:
+                        if st.button("📅 Göreve Ekle", key=f"mail_task_{idx_m}", use_container_width=True):
+                            today_s = date.today().strftime("%d.%m.%Y")
+                            cat = "💼 Kariyer" if "Staj" in mail["tag"] or "Kariyer" in mail["tag"] else "📚 Eğitim"
+                            add_task(
+                                name=f"Mail: {mail['subject'][:45]}",
+                                category=cat,
+                                priority="Yüksek",
+                                start_date=today_s,
+                                due_date=today_s
+                            )
+                            st.toast("Mail ajandaya günlük görev olarak eklendi!", icon="📅")
+                            st.rerun()
+                    with m_btn2:
+                        if st.button("💼 Başvuruya Aktar", key=f"mail_app_{idx_m}", use_container_width=True):
+                            today_s = date.today().strftime("%d.%m.%Y")
+                            sender_clean = mail["sender"].split("<")[0].strip() or "Şirket"
+                            add_application(
+                                company=sender_clean[:35],
+                                role=mail["subject"][:45],
+                                status="📤 Başvuruldu",
+                                deadline=today_s,
+                                notes="Gmail akışından tek tıkla aktarıldı"
+                            )
+                            st.toast("Başvuru Career Manager'a eklendi!", icon="💼")
+                    st.markdown("<div style='margin-bottom: 8px;'></div>", unsafe_allow_html=True)
+                    
 
 # ==============================================================================
 # SEKME 2: AI ASSISTANT (MERKEZİ ASİSTAN & DOĞAL DİL YÖNLENDİRİCİ)
