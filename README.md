@@ -56,7 +56,8 @@ Ders ve sınav tarihleri bir takvimde, staj başvuruları bir tabloda, önemli d
 🛠️ Teknoloji Yığını
 Arayüz: Streamlit (Custom CSS Responsive UI)
 
-Yapay Zeka & Orkestrasyon: Google Gemini API (gemini-2.5-flash)
+Yapay Zeka & Orkestrasyon: Google Gemini API 
+(gemini-3.5-flash-lite)
 
 Veritabanı: SQLite3 (Modüler ilişkisel şema)
 
